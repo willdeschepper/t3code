@@ -1,4 +1,6 @@
 import { ReadAloudPreference } from "./readAloud.ts";
+import { SidebarThreadPlacementSettingsFields } from "./sidebarThreadPlacement.ts";
+export * from "./sidebarThreadPlacement.ts";
 import { EasDeviceHostConfigs, SimlockDeviceHostConfigs, SshDeviceHostConfigs } from "./device.ts";
 import {
   AuthOrchestrationOperateScope,
@@ -619,6 +621,7 @@ export const ClientSettingsSchema = Schema.Struct({
   sidebarThreadSortOrder: SidebarThreadSortOrder.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_SIDEBAR_THREAD_SORT_ORDER)),
   ),
+  ...SidebarThreadPlacementSettingsFields,
   timestampFormat: TimestampFormat.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_TIMESTAMP_FORMAT)),
   ),

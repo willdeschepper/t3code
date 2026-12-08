@@ -23604,5 +23604,19 @@
   "db7510b9fd01d062": "Åsidosättningar",
   "4b0d04596075e4c8": "Alla repon använder standardkontot. Lägg till en åsidosättning för att använda en annan inloggning för en ägare eller ett repo.",
   "1c62629150f90c20": "Alla repon som ägaren har",
-  "d474542c17ada902": "Lägg till åsidosättning"
+  "d474542c17ada902": "Lägg till åsidosättning",
+  "b4b492b182a7565f": "Prioritet",
+  "08fa77b1f71e7cfe": "Hög",
+  "1372c41b7e7dcd74": "Medel",
+  "885904632b096546": "Väntar",
+  "a0fcdfff9ba602f8": "Låg",
+  "8d4f1c6821852a6f": "Ingen prioritet",
+  "50feb45961cf155f": "Byt namn på mapp",
+  "84fcf963ae9e83d0": "Ta bort mapp",
+  "2e0975da30c52285": "Flytta till mapp",
+  "eaae62c59e280f49": "Ny mapp…",
+  "224dd9c6e37cf825": "Ta bort från mapp",
+  "d5c8fa1b5d3127db": "Mappnamn",
+  "052cfecdebf6081d": "Ny mapp",
+  "b4a57013f40abc76": "Byt namn på mapp"
 }

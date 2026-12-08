@@ -23879,5 +23879,19 @@
   "db7510b9fd01d062": "Remplacements",
   "4b0d04596075e4c8": "Chaque dépôt utilise le compte par défaut. Ajoutez un remplacement pour utiliser un autre identifiant pour un propriétaire ou un dépôt.",
   "1c62629150f90c20": "Tous les dépôts de ce propriétaire",
-  "d474542c17ada902": "Ajouter un remplacement"
+  "d474542c17ada902": "Ajouter un remplacement",
+  "b4b492b182a7565f": "Priorité",
+  "08fa77b1f71e7cfe": "Haute",
+  "1372c41b7e7dcd74": "Moyenne",
+  "885904632b096546": "En attente",
+  "a0fcdfff9ba602f8": "Basse",
+  "8d4f1c6821852a6f": "Aucune priorité",
+  "50feb45961cf155f": "Renommer le dossier",
+  "84fcf963ae9e83d0": "Supprimer le dossier",
+  "2e0975da30c52285": "Déplacer vers un dossier",
+  "eaae62c59e280f49": "Nouveau dossier…",
+  "224dd9c6e37cf825": "Retirer du dossier",
+  "d5c8fa1b5d3127db": "Nom du dossier",
+  "052cfecdebf6081d": "Nouveau dossier",
+  "b4a57013f40abc76": "Renommer le dossier"
 }

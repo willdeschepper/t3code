@@ -25474,5 +25474,19 @@
   "db7510b9fd01d062": "Nadpisania",
   "4b0d04596075e4c8": "Każde repozytorium używa konta domyślnego. Dodaj nadpisanie, aby użyć innego loginu dla właściciela lub repozytorium.",
   "1c62629150f90c20": "Wszystkie repozytoria tego właściciela",
-  "d474542c17ada902": "Dodaj nadpisanie"
+  "d474542c17ada902": "Dodaj nadpisanie",
+  "b4b492b182a7565f": "Priorytet",
+  "08fa77b1f71e7cfe": "Wysoki",
+  "1372c41b7e7dcd74": "Średni",
+  "885904632b096546": "Oczekuje",
+  "a0fcdfff9ba602f8": "Niski",
+  "8d4f1c6821852a6f": "Bez priorytetu",
+  "50feb45961cf155f": "Zmień nazwę folderu",
+  "84fcf963ae9e83d0": "Usuń folder",
+  "2e0975da30c52285": "Przenieś do folderu",
+  "eaae62c59e280f49": "Nowy folder…",
+  "224dd9c6e37cf825": "Usuń z folderu",
+  "d5c8fa1b5d3127db": "Nazwa folderu",
+  "052cfecdebf6081d": "Nowy folder",
+  "b4a57013f40abc76": "Zmień nazwę folderu"
 }

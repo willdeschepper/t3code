@@ -298,6 +298,18 @@ import {
   SidebarProjectFolderHeader,
   sidebarFolderRowId,
 } from "./sidebar/SidebarProjectFolderHeader";
+import { renderSidebarPlacementSections } from "./sidebar/SidebarPlacementSections";
+import {
+  readSidebarPlacementMenuState,
+  runSidebarPlacementAction,
+} from "./sidebar/sidebarPlacementActions";
+import {
+  placeSidebarThreads,
+  placementAwareIsWorking,
+  type SidebarThreadPlacement,
+  useSidebarPlacementSections,
+  useSidebarThreadPlacement,
+} from "./sidebar/sidebarThreadPlacement";
 import {
   SidebarDragBoundary,
   SidebarSectionHeader,
@@ -439,6 +451,8 @@ interface SidebarThreadPartitionInput {
   readonly workingShelfEnabled: boolean;
   /** Boring mode: folders list active threads by the user's latest message. */
   readonly sortActiveBySend: boolean;
+  /** Device-local priorities and folders; null in boring mode. */
+  readonly placement: SidebarThreadPlacement | null;
   // Snooze wakes and the Working shelf's exit grace depend on the clock, so the
   // precise snooze-wake tick and the inbox tracker's expiry version are inputs:
   // a new key repartitions without waking the root on every wall-clock minute.
@@ -553,6 +567,7 @@ function useSidebarThreads(input: {
   // Folders already separate the work, so boring mode has no Working shelf.
   const workingShelfEnabled =
     useClientSettings((s) => s.sidebarWorkingShelfEnabled) && folderGroups === null;
+  const placement = useSidebarThreadPlacement(folderGroups === null);
   const inboxReturnsVersion = useSyncExternalStore(
     inboxReturns.subscribe,
     inboxReturns.getSnapshot,
@@ -590,7 +605,7 @@ function useSidebarThreads(input: {
       ? settledTail.count
       : THREAD_LIST_SETTLED_INITIAL_COUNT;
 
-  const partition = partitionSidebarThreads({
+  const unplacedPartition = partitionSidebarThreads({
     threads,
     scopedProjectKeys,
     delegatedUnderParent,
@@ -599,11 +614,14 @@ function useSidebarThreads(input: {
     optimisticDrop,
     workingShelfEnabled,
     sortActiveBySend: folderGroups !== null,
+    placement,
     clockKey: `${snoozeWakeClock}:${inboxReturnsVersion}`,
   });
+  const partition = placeSidebarThreads(unplacedPartition, placement);
 
   const { pinnedThreads, activeThreads, workingThreads, snoozedThreads, settledThreads } =
     partition;
+  const placedSections = useSidebarPlacementSections(partition.placedGroups);
   // Older settled threads load in pages; the shelf lists them only as far as they are loaded.
   const olderSettledShelf = useOlderSettledShelf({
     scopes: resolveOlderSettledScopes({
@@ -666,6 +684,7 @@ function useSidebarThreads(input: {
         });
   const orderedThreads = [
     ...pinnedThreads,
+    ...placedSections.threads,
     ...(projectFolders === null
       ? activeThreads
       : projectFolders.flatMap((folder) => folder.threads)),
@@ -676,6 +695,7 @@ function useSidebarThreads(input: {
   const sectionByThreadKey = new Map<string, SidebarSection>();
   for (const [list, section] of [
     [pinnedThreads, "pinned"],
+    [partition.allPlacedThreads, "active"],
     [activeThreads, "active"],
     [workingThreads, "working"],
     [snoozedThreads, "snoozed"],
@@ -687,11 +707,13 @@ function useSidebarThreads(input: {
     ...partition,
     workingShelfEnabled,
     threads,
+    placedSections,
     searchableThreads:
       optimisticDrop === null
         ? partition.searchableThreads
         : [
             ...pinnedThreads,
+            ...partition.allPlacedThreads,
             ...activeThreads,
             ...workingThreads,
             ...snoozedThreads,
@@ -757,7 +779,7 @@ function partitionSidebarThreads(input: SidebarThreadPartitionInput) {
     delegatedUnderParent,
     workingShelfEnabled,
     sortActiveBySend,
-    isWorking: inboxObservation.isWorking,
+    isWorking: placementAwareIsWorking(input.placement, inboxObservation.isWorking),
     inboxReturnAt: inboxObservation.returnedAt,
     overrideThread:
       optimisticDrop === null
@@ -1455,6 +1477,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     pinnedThreads,
     draggableThreadKeys,
     activeThreads,
+    placedSections,
     workingThreads,
     snoozedThreads,
     settledThreads,
@@ -2453,7 +2476,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     showThreadList &&
     draftIds.length === 0 &&
     !hasProjectFolders &&
-    pinnedThreads.length + activeThreads.length + workingThreads.length + snoozedThreads.length ===
+    pinnedThreads.length +
+      placedSections.count +
+      activeThreads.length +
+      workingThreads.length +
+      snoozedThreads.length ===
       0 &&
     (settledCount === 0 || scopedProjectGroups.length > 0);
   const showEmptyState = useComposerDraftStore(
@@ -2504,6 +2531,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     if (
       !hasProjectFolders &&
       pinnedThreads.length +
+        placedSections.count +
         activeThreads.length +
         workingThreads.length +
         snoozedThreads.length +
@@ -3376,6 +3404,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           api.contextMenu.show(
             buildSidebarThreadMenuItems(
               {
+                placement: readSidebarPlacementMenuState(threadRef),
                 canOperate: readEnvironmentScope(
                   threadRef.environmentId,
                   AuthOrchestrationOperateScope,
@@ -3441,6 +3470,16 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                   messages,
                 );
           if (preset) attemptSnooze(threadRef, preset);
+          return;
+        }
+        if (
+          await runSidebarPlacementAction(clicked.value, {
+            threadRef,
+            pinned: thread.pinnedAt != null,
+            canUnpin: canOperateThreads([thread]),
+            unpinThread,
+          })
+        ) {
           return;
         }
         switch (clicked.value) {
@@ -4052,6 +4091,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       section: SidebarSection,
                       // The tree row of the project folder this row sits in.
                       folderRow?: string,
+                      // The tree row of a priority section or folder header, for arrow-key navigation.
+                      sectionRow?: string,
                     ) => {
                       const threadKey = scopedThreadKey(
                         scopeThreadRef(thread.environmentId, thread.id),
@@ -4099,6 +4140,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                           navigationParent={
                             outline?.id ??
                             folderRow ??
+                            sectionRow ??
                             (section === "working" || section === "snoozed" || section === "settled"
                               ? `shelf:${section}`
                               : undefined)
@@ -4363,6 +4405,14 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               visible={from !== null}
                               isDropTarget={dragTargetSection === "active"}
                             />,
+                          );
+                          items.push(
+                            ...renderSidebarPlacementSections(
+                              placedSections,
+                              activeThreads.length,
+                              (thread, sectionRow) =>
+                                renderThreadRow(thread, "active", undefined, sectionRow),
+                            ),
                           );
                           break;
                         case "active-placeholder":

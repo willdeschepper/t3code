@@ -23771,5 +23771,19 @@
   "db7510b9fd01d062": "Anulaciones",
   "4b0d04596075e4c8": "Todos los repositorios usan la cuenta predeterminada. Añade una anulación para usar otro inicio de sesión en un propietario o repositorio.",
   "1c62629150f90c20": "Todos los repositorios de este propietario",
-  "d474542c17ada902": "Añadir anulación"
+  "d474542c17ada902": "Añadir anulación",
+  "b4b492b182a7565f": "Prioridad",
+  "08fa77b1f71e7cfe": "Alta",
+  "1372c41b7e7dcd74": "Media",
+  "885904632b096546": "En espera",
+  "a0fcdfff9ba602f8": "Baja",
+  "8d4f1c6821852a6f": "Sin prioridad",
+  "50feb45961cf155f": "Cambiar nombre de carpeta",
+  "84fcf963ae9e83d0": "Eliminar carpeta",
+  "2e0975da30c52285": "Mover a carpeta",
+  "eaae62c59e280f49": "Nueva carpeta…",
+  "224dd9c6e37cf825": "Quitar de la carpeta",
+  "d5c8fa1b5d3127db": "Nombre de la carpeta",
+  "052cfecdebf6081d": "Nueva carpeta",
+  "b4a57013f40abc76": "Cambiar nombre de carpeta"
 }
