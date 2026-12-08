@@ -67,6 +67,10 @@ import { useUiStateStore } from "../uiStateStore";
 import { useCopyToClipboard } from "./useCopyToClipboard";
 import { type NewThreadHandler, useNewThreadHandler } from "./useHandleNewThread";
 import { useClientSettings } from "./useSettings";
+import {
+  runSidebarPlacementAction,
+  useSidebarPlacementMenuState,
+} from "../components/sidebar/sidebarPlacementActions";
 import { canTurnThreadIntoProject, useThreadActions } from "./useThreadActions";
 
 function failureToast(title: string, error: unknown, m: M) {
@@ -121,6 +125,7 @@ export function useThreadActionMenu(input: {
     unsnoozeThread,
     pinThread,
     confirmAndUnpinThread,
+    unpinThread,
     setThreadAutoSettle,
     archiveThread,
     deleteThread,
@@ -135,6 +140,7 @@ export function useThreadActionMenu(input: {
   const confirmThreadDelete = useClientSettings((s) => s.confirmThreadDelete);
   const confirmThreadArchive = useClientSettings((s) => s.confirmThreadArchive);
   const timestampFormat = useClientSettings((s) => s.timestampFormat);
+  const placementMenuState = useSidebarPlacementMenuState();
   const threadPopoutWindowsEnabled = useClientSettings((s) => s.threadPopoutWindowsEnabled);
   const { copyToClipboard: copyPathToClipboard } = useCopyToClipboard<{ path: string }>({
     onError: (error) => failureToast(m(msg("Failed to copy path")), error, m),
@@ -181,6 +187,7 @@ export function useThreadActionMenu(input: {
     const wasPoppedOut = isThreadPoppedOut(threadRef);
     const items = buildThreadActionMenuItems(
       {
+        placement: placementMenuState(threadRef),
         canOperate,
         canTriage: threadTriagePermitted(threadRef.environmentId),
         canFind: onFind !== undefined,
@@ -224,6 +231,16 @@ export function useThreadActionMenu(input: {
           new Error(m(msg("This connection cannot change threads."))),
           m,
         );
+        return;
+      }
+      if (
+        await runSidebarPlacementAction(action, {
+          threadRef,
+          pinned: thread.pinnedAt != null,
+          canUnpin: readEnvironmentScope(threadRef.environmentId, AuthOrchestrationOperateScope),
+          unpinThread,
+        })
+      ) {
         return;
       }
       if (action.startsWith("snooze:")) {

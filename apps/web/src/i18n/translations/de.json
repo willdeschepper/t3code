@@ -13534,5 +13534,19 @@
   "b6a3887f9f88accc": ["Gemischt · verbunden auf ", ["count"], " von ", ["total"]],
   "48f84d1e9a268072": ["Gemischt · angemeldet auf ", ["count"], " von ", ["total"]],
   "e093287cf174e3bb": "Keine Berechtigung zum Ändern",
-  "2b2a670d42a82cb0": "Ausgeschaltet"
+  "2b2a670d42a82cb0": "Ausgeschaltet",
+  "b4b492b182a7565f": "Priorität",
+  "08fa77b1f71e7cfe": "Hoch",
+  "1372c41b7e7dcd74": "Mittel",
+  "885904632b096546": "Wartend",
+  "a0fcdfff9ba602f8": "Niedrig",
+  "8d4f1c6821852a6f": "Keine Priorität",
+  "50feb45961cf155f": "Ordner umbenennen",
+  "84fcf963ae9e83d0": "Ordner löschen",
+  "2e0975da30c52285": "In Ordner verschieben",
+  "eaae62c59e280f49": "Neuer Ordner…",
+  "224dd9c6e37cf825": "Aus Ordner entfernen",
+  "d5c8fa1b5d3127db": "Ordnername",
+  "052cfecdebf6081d": "Neuer Ordner",
+  "b4a57013f40abc76": "Ordner umbenennen"
 }
