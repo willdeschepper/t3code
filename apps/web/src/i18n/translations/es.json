@@ -23385,5 +23385,19 @@
       }
     ],
     ")"
-  ]
+  ],
+  "b4b492b182a7565f": "Prioridad",
+  "08fa77b1f71e7cfe": "Alta",
+  "1372c41b7e7dcd74": "Media",
+  "885904632b096546": "En espera",
+  "a0fcdfff9ba602f8": "Baja",
+  "8d4f1c6821852a6f": "Sin prioridad",
+  "50feb45961cf155f": "Cambiar nombre de carpeta",
+  "84fcf963ae9e83d0": "Eliminar carpeta",
+  "2e0975da30c52285": "Mover a carpeta",
+  "eaae62c59e280f49": "Nueva carpeta…",
+  "224dd9c6e37cf825": "Quitar de la carpeta",
+  "d5c8fa1b5d3127db": "Nombre de la carpeta",
+  "052cfecdebf6081d": "Nueva carpeta",
+  "b4a57013f40abc76": "Cambiar nombre de carpeta"
 }

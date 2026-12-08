@@ -5,6 +5,7 @@ import {
   CircleCheckIcon,
   ClockIcon,
   CopyIcon,
+  FlagIcon,
   FolderIcon,
   FolderPlusIcon,
   GitBranchIcon,
@@ -39,6 +40,7 @@ const ICONS: Record<string, LucideIcon> = {
   "circle-check": CircleCheckIcon,
   clock: ClockIcon,
   copy: CopyIcon,
+  flag: FlagIcon,
   folder: FolderIcon,
   "folder-plus": FolderPlusIcon,
   "git-branch": GitBranchIcon,
@@ -68,12 +70,14 @@ export function useCommandPaletteThreadActions(input: {
 
   const toPaletteItem = (
     item: ContextMenuItem<ThreadActionMenuId>,
+    parentLabel?: string,
   ): CommandPaletteActionItem | CommandPaletteSubmenuItem | null => {
     if (SKIPPED.has(item.id)) return null;
     const Icon = item.icon ? ICONS[item.icon] : undefined;
     const shared = {
       value: `thread-action:${item.id}`,
-      searchTerms: [],
+      // Search lists children on their own, so "priority high" finds "High" under "Priority".
+      searchTerms: parentLabel === undefined ? [] : [`${parentLabel} ${item.label}`],
       title: item.label,
       icon: Icon ? <Icon className={ITEM_ICON_CLASS} /> : null,
       ...(item.detail ? { description: item.detail } : {}),
@@ -82,7 +86,8 @@ export function useCommandPaletteThreadActions(input: {
     if (item.children) {
       // Palette search lists children directly, so they inherit the parent's disabled state.
       const children = item.children.flatMap(
-        (child) => toPaletteItem(item.disabled ? { ...child, disabled: true } : child) ?? [],
+        (child) =>
+          toPaletteItem(item.disabled ? { ...child, disabled: true } : child, item.label) ?? [],
       );
       if (children.length === 0) return null;
       return {

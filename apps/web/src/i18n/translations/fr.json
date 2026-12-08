@@ -23492,5 +23492,19 @@
       }
     ],
     ")"
-  ]
+  ],
+  "b4b492b182a7565f": "Priorité",
+  "08fa77b1f71e7cfe": "Haute",
+  "1372c41b7e7dcd74": "Moyenne",
+  "885904632b096546": "En attente",
+  "a0fcdfff9ba602f8": "Basse",
+  "8d4f1c6821852a6f": "Aucune priorité",
+  "50feb45961cf155f": "Renommer le dossier",
+  "84fcf963ae9e83d0": "Supprimer le dossier",
+  "2e0975da30c52285": "Déplacer vers un dossier",
+  "eaae62c59e280f49": "Nouveau dossier…",
+  "224dd9c6e37cf825": "Retirer du dossier",
+  "d5c8fa1b5d3127db": "Nom du dossier",
+  "052cfecdebf6081d": "Nouveau dossier",
+  "b4a57013f40abc76": "Renommer le dossier"
 }

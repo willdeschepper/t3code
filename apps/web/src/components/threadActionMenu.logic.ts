@@ -3,6 +3,12 @@ import type { SnoozePreset } from "@t3tools/client-runtime/state/thread-settled"
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";
+import {
+  buildSidebarPlacementMenuItems,
+  isSidebarPlacementMenuId,
+  type SidebarPlacementMenuId,
+  type SidebarPlacementMenuState,
+} from "./sidebar/sidebarPlacementMenu";
 
 export type ThreadActionMenuId =
   | "find"
@@ -12,6 +18,7 @@ export type ThreadActionMenuId =
   | "project-settings"
   | "pin"
   | "unpin"
+  | SidebarPlacementMenuId
   | "settle"
   | "unsettle"
   | "auto-settle"
@@ -133,6 +140,7 @@ export interface ThreadActionMenuState {
     readonly titleRegeneration: boolean;
   };
   readonly snoozePresets: ReadonlyArray<SnoozePreset>;
+  readonly placement?: SidebarPlacementMenuState | undefined;
   /** Guest links need their own grant, so the caller checks it instead of `canOperate`. */
   readonly canShareWithGuest?: boolean;
   /** The thread's machine offers links, this client may move threads, and no move is under way. */
@@ -162,6 +170,7 @@ export type SidebarThreadMenuState = Omit<
  * Hand off are only submenus; their children decide.
  */
 export function threadActionRequiresOperate(action: ThreadActionMenuId): boolean {
+  if (isSidebarPlacementMenuId(action)) return false;
   return ![
     "find",
     "organize",
@@ -382,6 +391,9 @@ export function buildSidebarThreadMenuItems(
             : { id: "pin" as const, label: resolve(msg({ context: "verb, pin the thread" })`Pin`) },
         ]
       : []),
+    ...buildSidebarPlacementMenuItems(state.placement, resolve).map(
+      ({ icon: _icon, ...item }) => item,
+    ),
     ...(state.supports.snooze
       ? [
           state.isSnoozed
@@ -569,6 +581,7 @@ export function buildThreadActionMenuItems(
             : { id: "pin" as const, label: resolve(msg("Pin thread")), icon: "pin" },
         ]
       : []),
+    ...buildSidebarPlacementMenuItems(state.placement, resolve),
     ...(state.supports.settlement
       ? [
           state.isSettled

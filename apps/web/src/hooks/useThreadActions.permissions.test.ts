@@ -234,6 +234,13 @@ vi.mock("./useSettings", () => ({
       confirmThreadDelete: true,
       confirmThreadUnpin: true,
     }),
+  getClientSettings: () => ({
+    boringSidebarEnabled: false,
+    sidebarThreadPriorities: {},
+    sidebarThreadFolders: [],
+    sidebarThreadFolderByKey: {},
+  }),
+  updateClientSettings: async () => {},
 }));
 
 import { useThreadActions } from "./useThreadActions";

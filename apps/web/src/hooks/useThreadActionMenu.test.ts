@@ -137,7 +137,18 @@ vi.mock("./useSettings", () => ({
       confirmThreadDelete: true,
       confirmThreadArchive: true,
       timestampFormat: "12-hour",
+      boringSidebarEnabled: false,
+      sidebarThreadPriorities: {},
+      sidebarThreadFolders: [],
+      sidebarThreadFolderByKey: {},
     }),
+  getClientSettings: () => ({
+    boringSidebarEnabled: false,
+    sidebarThreadPriorities: {},
+    sidebarThreadFolders: [],
+    sidebarThreadFolderByKey: {},
+  }),
+  updateClientSettings: async () => {},
 }));
 vi.mock("./useThreadActions", () => ({
   canTurnThreadIntoProject: () => false,

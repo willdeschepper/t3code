@@ -23085,5 +23085,19 @@
       }
     ],
     ")"
-  ]
+  ],
+  "b4b492b182a7565f": "Priority",
+  "08fa77b1f71e7cfe": "High",
+  "1372c41b7e7dcd74": "Medium",
+  "885904632b096546": "Waiting",
+  "a0fcdfff9ba602f8": "Low",
+  "8d4f1c6821852a6f": "No priority",
+  "50feb45961cf155f": "Rename folder",
+  "84fcf963ae9e83d0": "Delete folder",
+  "2e0975da30c52285": "Move to folder",
+  "eaae62c59e280f49": "New folder…",
+  "224dd9c6e37cf825": "Remove from folder",
+  "d5c8fa1b5d3127db": "Folder name",
+  "052cfecdebf6081d": "New folder",
+  "b4a57013f40abc76": "Rename folder"
 }

@@ -23393,5 +23393,19 @@
       }
     ],
     ")"
-  ]
+  ],
+  "b4b492b182a7565f": "Prioridade",
+  "08fa77b1f71e7cfe": "Alta",
+  "1372c41b7e7dcd74": "Média",
+  "885904632b096546": "Aguardando",
+  "a0fcdfff9ba602f8": "Baixa",
+  "8d4f1c6821852a6f": "Sem prioridade",
+  "50feb45961cf155f": "Renomear pasta",
+  "84fcf963ae9e83d0": "Excluir pasta",
+  "2e0975da30c52285": "Mover para pasta",
+  "eaae62c59e280f49": "Nova pasta…",
+  "224dd9c6e37cf825": "Remover da pasta",
+  "d5c8fa1b5d3127db": "Nome da pasta",
+  "052cfecdebf6081d": "Nova pasta",
+  "b4a57013f40abc76": "Renomear pasta"
 }
