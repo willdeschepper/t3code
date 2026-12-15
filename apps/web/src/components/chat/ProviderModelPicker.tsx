@@ -38,6 +38,7 @@ import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { BackgroundThreadContext } from "./backgroundThread";
+import { COMPOSER_MODEL_BOT_TRIGGER_CLASS, ComposerModelBotIcon } from "./ComposerModelBotIcon";
 
 const preparedDocuments = new WeakSet<Document>();
 
@@ -531,6 +532,7 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
             data-chat-provider-model-picker="true"
             data-composer-shortcut={props.triggerShortcuts}
             className={cn(
+              props.isComposerOwned && COMPOSER_MODEL_BOT_TRIGGER_CLASS,
               "min-w-0 shrink justify-between whitespace-nowrap",
               props.compact
                 ? "max-w-42 shrink-0"
@@ -541,6 +543,7 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
           />
         }
       >
+        {props.isComposerOwned && <ComposerModelBotIcon label={triggerTooltipContent} />}
         <span
           className={cn("flex min-w-0 flex-1 items-center", size === "xs" ? "gap-1" : "gap-1.5")}
         >
