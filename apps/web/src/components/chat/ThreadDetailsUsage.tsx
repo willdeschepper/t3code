@@ -47,6 +47,7 @@ import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { THREAD_DETAILS_PANEL_CHEVRON_CLASS } from "./threadDetailsPanelStyles";
 import { ThreadDetailsSection } from "./ThreadDetailsSection";
+import { USAGE_LIMIT_LINES, USAGE_LIMIT_LINES_PANEL_CLASS } from "./threadDetailsUsageLines";
 import {
   nextPoolReset,
   poolSources,
@@ -271,7 +272,12 @@ export function ThreadDetailsUsage({
                 </span>
               </CollapsibleTrigger>
               <CollapsiblePanel>
-                <div className="mx-px flex flex-wrap gap-x-3 gap-y-1 px-2.5 pt-0.5">
+                <div
+                  className={cn(
+                    "mx-px flex flex-wrap gap-x-3 gap-y-1 px-2.5 pt-0.5",
+                    USAGE_LIMIT_LINES_PANEL_CLASS,
+                  )}
+                >
                   {limits.flatMap(({ key, reading }) => {
                     const { weeklyMembers } = reading;
                     const props = { anchor: limitsRef, now, showUsed, accountLabel };
@@ -513,6 +519,30 @@ function LimitRow({
       ? gt`${{ label: window.label }}: ${{ left }}% left across ${{ accounts }} accounts`
       : gt`${{ label: window.label }}: ${{ left }}% left`;
   const ariaValue = showUsed ? gt`${{ used: displayed }}% used` : gt`${{ left }}% left`;
+  if (USAGE_LIMIT_LINES) {
+    return (
+      <UsageRow
+        label={name ? `${window.label} · ${name}` : window.label}
+        fill={displayed}
+        tone={limitTone(left, false)}
+        tick={tick}
+        value={`${displayed}%`}
+        ariaValue={ariaValue}
+        description={details}
+        opensUsage
+        tooltip={
+          <>
+            <span className="text-foreground">{title}</span>
+            {details.map((detail) => (
+              <span key={detail} className="text-muted-foreground">
+                {detail}
+              </span>
+            ))}
+          </>
+        }
+      />
+    );
+  }
   const wide = member !== undefined || window.label.length > 9 || window.label.includes("·");
   return (
     <Tooltip>
