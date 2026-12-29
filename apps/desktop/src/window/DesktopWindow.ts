@@ -1134,8 +1134,9 @@ export const make = Effect.gen(function* () {
     // A committed load replaces the page. A link that `will-navigate` cancels does not.
     window.webContents.on("did-navigate", closeThreadPopouts);
     function installWindowInputHandlers(targetWindow: Electron.BrowserWindow) {
+      // Fork: Linux skips the Alt-tap menu too; it kept opening while typing Alt chords.
       const altMenuTap =
-        environment.platform === "darwin"
+        environment.platform !== "win32"
           ? undefined
           : makeAltMenuTap(() => {
               if (window.isDestroyed() || targetWindow.isDestroyed()) return;
